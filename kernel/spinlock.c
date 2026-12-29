@@ -51,9 +51,9 @@ release(struct spinlock *lk)
   lk->cpu = 0;
 
   if (strncmp(lk->name, "mutexlab", 9) == 0) {
+    __atomic_store_n(&lk->locked, 0, __ATOMIC_RELEASE);
     pop_off();
     yield();
-    __atomic_store_n(&lk->locked, 0, __ATOMIC_RELEASE);
     return;
   }
 
